@@ -6,18 +6,31 @@ import AllArticles from "../pages/AllArticles.jsx";
 import Login from "../pages/Login.jsx";
 import Register from "../pages/Register.jsx";
 import PostArticle from "../pages/PostArticle.jsx";
+import MyArticles from "../pages/MyArticles.jsx"; // <-- Add this
+// import ArticleDetails from "../pages/ArticleDetails.jsx"; // <-- Add this
+// import NotFound from "../pages/NotFound.jsx"; // <-- Add this
+import PrivateRoute from "./PrivateRoute.jsx"; // <-- Add this
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
+    // errorElement: <NotFound />, // <-- Add custom error page for the layout
     children: [
       { path: "/", element: <Home /> },
       { path: "/articles", element: <AllArticles /> },
-      { path: "/post-article", element: <PostArticle /> }, // We'll protect this inside the component
+      // { path: "/article/:id", element: <ArticleDetails /> }, // <-- Add this
+      {
+        path: "/post-article",
+        element: <PrivateRoute><PostArticle /></PrivateRoute>,
+      },
+      {
+        path: "/my-articles",
+        element: <PrivateRoute><MyArticles /></PrivateRoute>, // <-- Add this
+      },
     ],
   },
-  // Standalone routes without the main layout
+  // Standalone routes
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Register /> },
 ]);
