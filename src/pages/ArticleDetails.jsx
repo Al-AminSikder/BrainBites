@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import secureAxios from '../api/secureAxios';
 import { AuthContext } from '../contexts/AuthContext';
-import { LoaderCircle, MessageSquare } from 'lucide-react';
+import { LoaderCircle, MessageSquare, ThumbsUp, ThumbsDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const ArticleDetails = () => {
@@ -14,6 +14,8 @@ const ArticleDetails = () => {
     const [newComment, setNewComment] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [likeLoading, setLikeLoading] = useState(false);
+    const [dislikeLoading, setDislikeLoading] = useState(false);
 
     // Fetch article and comments
     const fetchArticleDetails = async () => {
@@ -36,6 +38,52 @@ const ArticleDetails = () => {
         fetchArticleDetails();
         // eslint-disable-next-line
     }, [id]);
+
+    // Like
+    const handleLike = async () => {
+        if (!user) {
+            toast.error('You must be logged in to like.');
+            return;
+        }
+        setLikeLoading(true);
+        try {
+            const res = await secureAxios.post(`/articles/${id}/like`);
+            setArticle(prev => ({
+                ...prev,
+                likes: res.data.likes,
+                dislikes: res.data.dislikes,
+                likedBy: [...(prev.likedBy || []), user._id],
+                dislikedBy: (prev.dislikedBy || []).filter(uid => uid !== user._id)
+            }));
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Failed to like.");
+        } finally {
+            setLikeLoading(false);
+        }
+    };
+
+    // Dislike
+    const handleDislike = async () => {
+        if (!user) {
+            toast.error('You must be logged in to dislike.');
+            return;
+        }
+        setDislikeLoading(true);
+        try {
+            const res = await secureAxios.post(`/articles/${id}/dislike`);
+            setArticle(prev => ({
+                ...prev,
+                likes: res.data.likes,
+                dislikes: res.data.dislikes,
+                likedBy: (prev.likedBy || []).filter(uid => uid !== user._id),
+                dislikedBy: [...(prev.dislikedBy || []), user._id]
+            }));
+        } catch (err) {
+            toast.error(err.response?.data?.message || "Failed to dislike.");
+        } finally {
+            setDislikeLoading(false);
+        }
+    };
 
     // Handle comment submission
     const handleCommentSubmit = async (e) => {
@@ -70,6 +118,11 @@ const ArticleDetails = () => {
     if (!article)
         return <div className="text-center py-10 text-gray-500">Article not found.</div>;
 
+    // For checking if the current user has liked/disliked
+    const userId = user?._id;
+    const hasLiked = article.likedBy && userId && article.likedBy.includes(userId);
+    const hasDisliked = article.dislikedBy && userId && article.dislikedBy.includes(userId);
+
     return (
         <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl">
             <h1 className="text-4xl font-extrabold text-gray-900 mb-4 leading-tight">{article.title}</h1>
@@ -100,8 +153,30 @@ const ArticleDetails = () => {
                 <img src={article.thumbnail} alt={article.title} className="w-full h-80 object-cover rounded-lg mb-8 shadow-md" />
             )}
 
+            {/* Like/Dislike Buttons */}
+            <div className="flex items-center gap-3 mb-8">
+                <button
+                    onClick={handleLike}
+                    disabled={likeLoading || !user}
+                    className={`flex items-center gap-1 px-3 py-1 rounded-md border ${hasLiked ? 'bg-green-100 border-green-400 text-green-700' : 'bg-gray-100 border-gray-300 text-gray-700'} transition-colors`}
+                    title={user ? (hasLiked ? "You liked this" : "Like this article") : "Login to like"}
+                >
+                    <ThumbsUp className={hasLiked ? "fill-green-500" : ""} size={18} />
+                    {article.likes || 0}
+                </button>
+                <button
+                    onClick={handleDislike}
+                    disabled={dislikeLoading || !user}
+                    className={`flex items-center gap-1 px-3 py-1 rounded-md border ${hasDisliked ? 'bg-red-100 border-red-400 text-red-700' : 'bg-gray-100 border-gray-300 text-gray-700'} transition-colors`}
+                    title={user ? (hasDisliked ? "You disliked this" : "Dislike this article") : "Login to dislike"}
+                >
+                    <ThumbsDown className={hasDisliked ? "fill-red-500" : ""} size={18} />
+                    {article.dislikes || 0}
+                </button>
+                {!user && <span className="ml-4 text-gray-400 text-sm">(Login to like/dislike)</span>}
+            </div>
+
             <div className="prose lg:prose-lg max-w-none text-gray-800 leading-relaxed mb-10">
-                {/* For rich text editor integration, this is where it would go */}
                 <p>{article.content}</p>
             </div>
 

@@ -1,7 +1,7 @@
-// client/src/pages/PostArticle.jsx
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 
 const PostArticle = () => {
   const [formData, setFormData] = useState({ title: '', content: '', category: '', thumbnail: '', tags: '' });
@@ -37,9 +37,11 @@ const PostArticle = () => {
             headers: { Authorization: `Bearer ${token}` }
         });
 
+        toast.success('Article posted successfully!');
         navigate('/articles');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to post article.');
+      toast.error(err.response?.data?.message || 'Failed to post article.');
     } finally {
       setLoading(false);
     }

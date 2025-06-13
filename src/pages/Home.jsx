@@ -130,7 +130,11 @@ const Home = () => {
               </div>
             )}
             {categories.map((category) => (
-              <Link key={category} to={`/category/${encodeURIComponent(category)}`} className="bg-indigo-600 text-white py-4 px-6 rounded-lg text-center hover:bg-indigo-700 transition-colors">
+              <Link
+                key={category}
+                to={`/articles?category=${encodeURIComponent(category)}`}
+                className="bg-indigo-600 text-white py-4 px-6 rounded-lg text-center hover:bg-indigo-700 transition-colors"
+              >
                 {category}
               </Link>
             ))}
@@ -152,7 +156,14 @@ const Home = () => {
             )}
             {topContributors.map((contributor) => (
               <div key={contributor._id} className="flex-shrink-0 bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow w-64">
-                <img src={contributor.photo || "https://via.placeholder.com/80"} alt={contributor._id} className="w-20 h-20 rounded-full mx-auto" />
+                <img
+                  src={
+                    contributor.photo ||
+                    `https://ui-avatars.com/api/?name=${encodeURIComponent(contributor._id)}&background=random&color=fff`
+                  }
+                  alt={contributor._id}
+                  className="w-20 h-20 rounded-full mx-auto"
+                />
                 <h3 className="text-xl font-semibold text-center mt-4">{contributor._id}</h3>
                 <p className="text-center text-sm text-gray-600 mt-2">{contributor.count} Articles</p>
               </div>

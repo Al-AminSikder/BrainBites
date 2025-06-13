@@ -1,9 +1,9 @@
-// client/src/pages/Login.jsx
 import React, { useState, useContext } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext } from '../contexts/AuthContext';
 import { motion } from 'framer-motion';
+import toast from 'react-hot-toast';
 
 const GoogleButton = ({ onClick, isLoading }) => (
     <button type="button" onClick={onClick} disabled={isLoading} className="w-full flex items-center justify-center gap-3 py-3 px-4 border rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50">
@@ -16,7 +16,6 @@ const GoogleButton = ({ onClick, isLoading }) => (
         Sign in with Google
     </button>
 );
-
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -34,9 +33,11 @@ const Login = () => {
     try {
       const { data } = await axios.post('http://localhost:5000/api/auth/login', formData);
       handleLoginSuccess(data);
+      toast.success('Login successful!');
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed.');
+      toast.error(err.response?.data?.message || 'Login failed.');
     } finally {
       setLoading(false);
     }
@@ -47,9 +48,11 @@ const Login = () => {
     setError('');
     try {
         await googleLogin();
+        toast.success('Login successful!');
         navigate('/');
     } catch (err) {
         setError("Google Sign-In failed. Please try again.");
+        toast.error("Google Sign-In failed. Please try again.");
         console.error(err);
     } finally {
         setLoading(false);

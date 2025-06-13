@@ -1,54 +1,62 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-
-const ArticleCard = ({ article }) => (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-transform duration-300">
-        <img src={article.thumbnail} alt={article.title} className="w-full h-48 object-cover"/>
-        <div className="p-6">
-            <h3 className="text-xl font-bold mb-2 text-gray-800">{article.title}</h3>
-            <p className="text-gray-600 mb-2">Category: {article.category}</p>
-            <div className="flex items-center text-sm text-gray-500">
-                <img src={article.author_photo || 'https://via.placeholder.com/40'} alt={article.author_name} className="w-8 h-8 rounded-full mr-3"/>
-                <span>By {article.author_name} on {new Date(article.createdAt).toLocaleDateString()}</span>
-            </div>
-            <button className="mt-4 text-blue-600 hover:underline">Read More</button>
-        </div>
-    </div>
-);
-
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Link, useLocation } from "react-router-dom";
 
 const AllArticles = () => {
-    const [articles, setArticles] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
+  const [articles, setArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const fetchArticles = async () => {
-            try {
-                const response = await axios.get('http://localhost:5000/api/articles');
-                setArticles(response.data);
-            } catch (err) {
-                setError('Failed to fetch articles. The server might be down.');
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchArticles();
-    }, []);
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const selectedCategory = params.get("category");
 
-    if (loading) return <div className="text-center py-10">Loading articles...</div>;
-    if (error) return <div className="text-center py-10 text-red-500">{error}</div>;
+  useEffect(() => {
+    setLoading(true);
+    axios.get("http://localhost:5000/api/articles")
+      .then(res => {
+        const filtered = selectedCategory
+          ? res.data.filter(article => article.category === selectedCategory)
+          : res.data;
+        setArticles(filtered);
+      })
+      .catch(() => setArticles([]))
+      .finally(() => setLoading(false));
+  }, [selectedCategory]);
 
-    return (
-        <div>
-            <h1 className="text-3xl font-bold mb-8 text-center">All Articles</h1>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {articles.map(article => (
-                    <ArticleCard key={article._id} article={article} />
-                ))}
-            </div>
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h2 className="text-3xl font-bold mb-6">
+        {selectedCategory ? `Articles in "${selectedCategory}"` : "All Articles"}
+      </h2>
+      {loading ? (
+        <div className="text-center text-gray-500 py-8">Loading...</div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {articles.length === 0 ? (
+            <div className="col-span-3 text-center text-gray-400">No articles found.</div>
+          ) : (
+            articles.map(article => (
+              <div key={article._id} className="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+                <img src={article.thumbnail} alt={article.title} className="w-full h-40 object-cover rounded mb-3" />
+                <h3 className="text-xl font-semibold">{article.title}</h3>
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {article.tags?.map((tag, i) => (
+                    <span key={i} className="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded">{tag}</span>
+                  ))}
+                </div>
+                <div className="flex items-center mt-4">
+                  <img src={article.author_photo || "https://via.placeholder.com/40"} alt={article.author_name} className="w-8 h-8 rounded-full mr-2" />
+                  <p className="text-sm text-gray-500">{article.author_name}</p>
+                </div>
+                <p className="text-xs text-gray-400 mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>
+                <Link to={`/article/${article._id}`} className="text-indigo-600 mt-4 inline-block">Read More</Link>
+              </div>
+            ))
+          )}
         </div>
-    );
+      )}
+    </div>
+  );
 };
 
 export default AllArticles;
