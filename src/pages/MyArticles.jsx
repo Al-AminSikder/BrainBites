@@ -1,4 +1,3 @@
-// client/src/pages/MyArticles.jsx
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../contexts/AuthContext';
@@ -28,7 +27,6 @@ const MyArticles = () => {
 
         if (user) fetchMyArticles();
     }, [user]);
-    
     const handleDelete = async (id) => {
         if (window.confirm("Are you sure you want to delete this article?")) {
             const token = localStorage.getItem('token');
@@ -55,7 +53,6 @@ const MyArticles = () => {
                     <PlusCircle size={20} /> Post New Article
                 </button>
             </div>
-            
             <div className="bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-200">

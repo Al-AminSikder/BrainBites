@@ -9,7 +9,7 @@ import PostArticle from "../pages/PostArticle.jsx";
 import MyArticles from "../pages/MyArticles.jsx"; // <-- Add this
 // import ArticleDetails from "../pages/ArticleDetails.jsx"; // <-- Add this
 // import NotFound from "../pages/NotFound.jsx"; // <-- Add this
-import PrivateRoute from "./PrivateRoute.jsx"; // <-- Add this
+import PrivateRoute from "./PrivateRoute.jsx"; // <-- Add thiss
 
 const router = createBrowserRouter([
   {

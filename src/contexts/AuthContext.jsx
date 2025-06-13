@@ -1,7 +1,6 @@
-// client/src/contexts/AuthContext.jsx
 import React, { createContext, useState, useEffect } from 'react';
 import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
-import app from '../firebase/firebase.config.js'; // Your firebase config file
+import app from '../firebase/firebase.config.js';
 import axios from 'axios';
 
 export const AuthContext = createContext(null);
@@ -12,7 +11,6 @@ const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // This effect runs once to get the currently logged-in user from localStorage
     useEffect(() => {
         try {
             const storedUser = localStorage.getItem('user');
@@ -36,8 +34,6 @@ const AuthProvider = ({ children }) => {
         setLoading(true);
         const result = await signInWithPopup(auth, googleProvider);
         const googleUser = result.user;
-        
-        // Now, send this info to our backend
         const { data } = await axios.post('http://localhost:5000/api/auth/google', {
             name: googleUser.displayName,
             email: googleUser.email,
@@ -54,13 +50,13 @@ const AuthProvider = ({ children }) => {
         localStorage.removeItem('user');
         setUser(null);
         setLoading(false);
-        return signOut(auth); // Also sign out from firebase
+        return signOut(auth);
     };
 
     const authInfo = {
         user,
         loading,
-        setUser, // Expose setUser to be used in login/register pages
+        setUser,
         googleLogin,
         logout,
         handleLoginSuccess,

@@ -1,4 +1,3 @@
-// client/src/pages/AllArticles.jsx
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 

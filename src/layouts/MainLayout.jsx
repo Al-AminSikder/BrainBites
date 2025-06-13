@@ -1,4 +1,3 @@
-// client/src/layouts/MainLayout.jsx
 import React, { useState, useContext, useEffect, useRef } from 'react';
 import { Outlet, NavLink, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -6,12 +5,10 @@ import { LogOut, User, Settings, Book, MessageSquare, Twitter, Linkedin, Github,
 import { AuthContext } from '../contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
 
-// --- Profile Dropdown Component ---
 const ProfileDropdown = ({ user, onLogout }) => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
 
-    // Close dropdown if clicked outside
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setIsOpen(false);
@@ -20,7 +17,6 @@ const ProfileDropdown = ({ user, onLogout }) => {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
     
-    // THE FIX IS HERE: The fallback URL in the `src` attribute
     const userImage = user.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=random&color=fff`;
 
     return (
@@ -78,9 +74,10 @@ const Navbar = () => {
             <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
                     <div className="flex-shrink-0">
-                        <Link to="/" className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-500">
-                            BrainBites
-                        </Link>
+                        <Link to="/" className="">
+    <img src="https://i.ibb.co/kFxq67H/Chat-GPT-Image-Jun-12-2025-09-22-18-PM.png" alt="BrainBites Logo" className="w-62" />
+</Link>
+
                     </div>
                     <div className="hidden md:flex md:items-center md:justify-center md:flex-1">
                         <div className="flex items-baseline space-x-6">
@@ -107,10 +104,12 @@ const Navbar = () => {
 // --- Footer Component with Social Icons ---
 const Footer = () => (
   <footer className="bg-gray-900 text-white">
-    <div className="max-w-screen-xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div className="max-w-screen-xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-            <div className="space-y-8 xl:col-span-1">
-                <h3 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">BrainBites</h3>
+            <div className="xl:col-span-1">
+                <Link to="/" className="">
+                    <img src="https://i.ibb.co/kFxq67H/Chat-GPT-Image-Jun-12-2025-09-22-18-PM.png" alt="BrainBites Logo" className="w-62" />
+                </Link>
                 <p className="text-gray-400 text-base">A community-driven platform for students to share knowledge and foster innovation.</p>
                 <div className="flex space-x-6">
                     <a href="#" className="text-gray-400 hover:text-white transition-colors"><Twitter /></a>
@@ -119,7 +118,6 @@ const Footer = () => (
                 </div>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
-                {/* Add footer links if needed */}
             </div>
         </div>
         <div className="mt-12 border-t border-gray-700 pt-8">

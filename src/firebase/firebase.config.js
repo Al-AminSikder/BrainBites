@@ -1,4 +1,3 @@
-// Replace with your Firebase SDK config
 import { initializeApp } from "firebase/app";
 
 const firebaseConfig = {
