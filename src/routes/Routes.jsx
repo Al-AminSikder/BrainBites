@@ -9,6 +9,7 @@ import MyArticles from "../pages/MyArticles.jsx";
 import ArticleDetails from "../pages/ArticleDetails.jsx";
 import NotFound from "../pages/NotFound.jsx";
 import PrivateRoute from "./PrivateRoute.jsx";
+import MyProfile from "../pages/MyProfile.jsx"; // <-- import MyProfile
 
 const router = createBrowserRouter([
   {
@@ -19,8 +20,8 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/articles", element: <AllArticles /> },
       { path: "/article/:id", element: <ArticleDetails /> },
-      { path: "/login", element: <Login /> },        // <-- moved inside children
-      { path: "/register", element: <Register /> },  // <-- moved inside children
+      { path: "/login", element: <Login /> },
+      { path: "/register", element: <Register /> },
       {
         path: "/post-article",
         element: <PrivateRoute><PostArticle /></PrivateRoute>,
@@ -29,9 +30,12 @@ const router = createBrowserRouter([
         path: "/my-articles",
         element: <PrivateRoute><MyArticles /></PrivateRoute>,
       },
+      {
+        path: "/my-profile", // <-- add this line for the profile page
+        element: <PrivateRoute><MyProfile /></PrivateRoute>,
+      },
     ],
   },
-  // Standalone catch-all (for 404s not matched above)
   { path: "*", element: <NotFound /> }
 ]);
 

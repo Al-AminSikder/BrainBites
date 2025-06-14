@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
 import { Outlet, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LogOut, Book, MessageSquare, Twitter, Linkedin, Github, Moon, Sun } from 'lucide-react';
+import { LogOut, Book, MessageSquare, Twitter, Linkedin, Github, Moon, Sun, User } from 'lucide-react';
 import { AuthContext } from '../contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
 import toast from 'react-hot-toast';
+
+// --- Loader Component ---
+const PageLoader = () => (
+  <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-gray-950 z-[9999]">
+    <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-indigo-600"></div>
+  </div>
+);
 
 const ProfileDropdown = ({ user, onLogout }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -57,6 +64,12 @@ const ProfileDropdown = ({ user, onLogout }) => {
               </div>
             </div>
             <div className="py-2">
+              <Link
+                to="/my-profile"
+                className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-indigo-50 dark:hover:bg-indigo-900 hover:text-indigo-600"
+              >
+                <User size={16} /> My Profile
+              </Link>
               <Link
                 to="/my-articles"
                 className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-indigo-50 dark:hover:bg-indigo-900 hover:text-indigo-600"
@@ -215,6 +228,16 @@ const MainLayout = () => {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
   const location = useLocation();
 
+  // Loader management
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    // Show loader on every route change for at least 1s
+    setLoading(true);
+    const timer = setTimeout(() => setLoading(false), 500);
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -228,19 +251,22 @@ const MainLayout = () => {
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-950 font-sans transition-colors">
       <Toaster position="top-center" reverseOrder={false} />
       <Navbar theme={theme} setTheme={setTheme} />
+      {loading && <PageLoader />}
       <main className="flex-grow">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.25 }}
-            className="container mx-auto px-4 py-8"
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        {!loading && (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.25 }}
+              className="container mx-auto px-4 py-8"
+            >
+              <Outlet />
+            </motion.div>
+          </AnimatePresence>
+        )}
       </main>
       <Footer />
     </div>
