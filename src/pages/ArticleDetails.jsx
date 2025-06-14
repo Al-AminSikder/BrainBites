@@ -6,6 +6,17 @@ import { AuthContext } from '../contexts/AuthContext';
 import { LoaderCircle, MessageSquare, ThumbsUp, ThumbsDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 
+// Array of bg color classes for comments
+const commentBgColors = [
+    "bg-indigo-50",
+    "bg-pink-50",
+    "bg-green-50",
+    "bg-yellow-50",
+    "bg-purple-50",
+    "bg-blue-50",
+    "bg-orange-50"
+];
+
 const ArticleDetails = () => {
     const { id } = useParams();
     const { user } = useContext(AuthContext);
@@ -125,6 +136,7 @@ const ArticleDetails = () => {
 
     return (
         <div className="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl">
+            {/* Article Title & Meta */}
             <h1 className="text-4xl font-extrabold text-gray-900 mb-4 leading-tight">{article.title}</h1>
             <div className="flex items-center flex-wrap gap-2 text-gray-600 mb-6 text-sm">
                 <img
@@ -153,6 +165,11 @@ const ArticleDetails = () => {
                 <img src={article.thumbnail} alt={article.title} className="w-full h-80 object-cover rounded-lg mb-8 shadow-md" />
             )}
 
+            {/* Article Content */}
+            <div className="prose lg:prose-lg max-w-none text-gray-800 leading-relaxed mb-10">
+                <p>{article.content}</p>
+            </div>
+
             {/* Like/Dislike Buttons */}
             <div className="flex items-center gap-3 mb-8">
                 <button
@@ -176,40 +193,17 @@ const ArticleDetails = () => {
                 {!user && <span className="ml-4 text-gray-400 text-sm">(Login to like/dislike)</span>}
             </div>
 
-            <div className="prose lg:prose-lg max-w-none text-gray-800 leading-relaxed mb-10">
-                <p>{article.content}</p>
-            </div>
-
-            {/* Comments Section */}
-            <section className="mt-10 border-t pt-8 border-gray-200">
+            {/* Comments Section - SUBMITTED COMMENTS FIRST */}
+            <section className="mt-0 border-t pt-8 border-gray-200">
                 <h3 className="text-2xl font-bold text-gray-800 mb-6">Comments ({comments.length})</h3>
 
-                {user ? (
-                    <form onSubmit={handleCommentSubmit} className="mb-8 p-4 bg-gray-50 rounded-lg shadow-sm">
-                        <textarea
-                            value={newComment}
-                            onChange={(e) => setNewComment(e.target.value)}
-                            placeholder="Add a comment..."
-                            rows="4"
-                            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 resize-y"
-                        ></textarea>
-                        <button
-                            type="submit"
-                            className="mt-3 px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors flex items-center gap-2"
-                        >
-                            <MessageSquare size={18} /> Post Comment
-                        </button>
-                    </form>
-                ) : (
-                    <p className="text-center text-gray-500 mb-8">
-                        <Link to="/login" className="text-indigo-600 hover:underline font-semibold">Log in</Link> to post comments.
-                    </p>
-                )}
-
-                <div className="space-y-6">
+                <div className="space-y-6 mb-8">
                     {comments.length > 0 ? (
-                        comments.map(comment => (
-                            <div key={comment._id} className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        comments.map((comment, idx) => (
+                            <div
+                                key={comment._id}
+                                className={`flex items-start gap-4 p-4 rounded-lg shadow-sm ${commentBgColors[idx % commentBgColors.length]}`}
+                            >
                                 <img
                                     src={comment.userPhoto || `https://ui-avatars.com/api/?name=${encodeURIComponent(comment.userName)}&background=random&color=fff`}
                                     alt={comment.userName}
@@ -226,6 +220,29 @@ const ArticleDetails = () => {
                         <p className="text-center text-gray-500">No comments yet. Be the first to share your thoughts!</p>
                     )}
                 </div>
+
+                {/* COMMENT BOX AT THE END */}
+                {user ? (
+                    <form onSubmit={handleCommentSubmit} className="mb-0 p-4 bg-gray-50 rounded-lg shadow-sm">
+                        <textarea
+                            value={newComment}
+                            onChange={(e) => setNewComment(e.target.value)}
+                            placeholder="Add a comment..."
+                            rows="4"
+                            className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 resize-y"
+                        ></textarea>
+                        <button
+                            type="submit"
+                            className="mt-3 px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors flex items-center gap-2"
+                        >
+                            <MessageSquare size={18} /> Post Comment
+                        </button>
+                    </form>
+                ) : (
+                    <p className="text-center text-gray-500 mb-0">
+                        <Link to="/login" className="text-indigo-600 hover:underline font-semibold">Log in</Link> to post comments.
+                    </p>
+                )}
             </section>
         </div>
     );

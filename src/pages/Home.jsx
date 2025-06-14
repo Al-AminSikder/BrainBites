@@ -10,6 +10,18 @@ import 'swiper/css/effect-fade';
 import { motion } from "framer-motion";
 import { BookOpen, Users, Layers } from "lucide-react";
 
+// Utility for formatting date & time
+const formatDateTime = (dateString) => {
+  const date = new Date(dateString);
+  return date.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+};
+
 // --- Hero Section (colorful bg overlay) ---
 const sliderImages = [
   { url: "https://i.ibb.co/wh9QLNRm/Chat-GPT-Image-Jun-12-2025-10-35-39-PM.png", title: "Collaborate and Learn" },
@@ -233,7 +245,14 @@ const Home = () => {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="bg-gradient-to-br from-purple-100 via-white to-indigo-100 p-6 rounded-2xl shadow-xl border-l-4 border-fuchsia-300 hover:scale-[1.03] hover:shadow-2xl transition-all flex flex-col"
                 >
-                  <img src={article.thumbnail} alt={article.title} className="w-full h-40 object-cover rounded-lg mb-3 border-2 border-indigo-200 shadow" />
+                  <img
+                    src={
+                      article.thumbnail ||
+                      `https://ui-avatars.com/api/?name=${encodeURIComponent(article.title || "Article")}&background=random&color=fff`
+                    }
+                    alt={article.title}
+                    className="w-full h-40 object-cover rounded-lg mb-3 border-2 border-indigo-200 shadow"
+                  />
                   <h3 className="text-xl font-semibold text-indigo-700">{article.title}</h3>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {article.tags && article.tags.map((tag, i) =>
@@ -241,10 +260,17 @@ const Home = () => {
                     )}
                   </div>
                   <div className="flex items-center mt-4">
-                    <img src={article.author_photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(article.author_name)}&background=random&color=fff`} alt={article.author_name} className="w-8 h-8 rounded-full mr-2 border border-indigo-300" />
+                    <img
+                      src={
+                        article.author_photo ||
+                        `https://ui-avatars.com/api/?name=${encodeURIComponent(article.author_name || "A")}&background=random&color=fff`
+                      }
+                      alt={article.author_name}
+                      className="w-8 h-8 rounded-full mr-2 border border-indigo-300"
+                    />
                     <p className="text-sm text-gray-500">{article.author_name}</p>
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">{new Date(article.createdAt).toLocaleDateString()}</p>
+                  <p className="text-xs text-gray-400 mt-1">{formatDateTime(article.createdAt)}</p>
                   <Link to={`/article/${article._id}`} className="text-indigo-600 mt-4 inline-block font-bold transition-colors hover:text-fuchsia-600">
                     Read More &rarr;
                   </Link>
