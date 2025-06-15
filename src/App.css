@@ -1,20 +1,4 @@
-body {
-  background: #fff;
-  color: #222;
-  transition: background 0.2s, color 0.2s;
-}
 body.dark-mode {
-  background: #18181b;
-  color: #f4f4f4;
-}
-.card {
-  background: #fff;
-  color: #222;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
-body.dark-mode .card {
-  background: #23232c;
+  background-color: #18181b;
   color: #f4f4f4;
 }

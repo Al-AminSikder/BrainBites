@@ -17,13 +17,13 @@ const formatDateTime = (dateString) => {
 const AllArticles = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  // For filter dropdowns
   const [categories, setCategories] = useState([]);
+
   const location = useLocation();
   const navigate = useNavigate();
-  const params = new URLSearchParams(location.search);
-  const selectedCategory = params.get("category") || "";
+
+  // Always derive selectedCategory from current location.search
+  const selectedCategory = new URLSearchParams(location.search).get("category") || "";
 
   // Fetch categories for filter dropdown, only once
   useEffect(() => {
@@ -32,7 +32,7 @@ const AllArticles = () => {
       .catch(() => setCategories([]));
   }, []);
 
-  // Fetch articles, server-side filtered
+  // Fetch articles, re-run when location.search changes
   useEffect(() => {
     setLoading(true);
     let url = "http://localhost:5000/api/articles";
@@ -41,7 +41,7 @@ const AllArticles = () => {
       .then(res => setArticles(res.data))
       .catch(() => setArticles([]))
       .finally(() => setLoading(false));
-  }, [selectedCategory]);
+  }, [selectedCategory, location.search]);
 
   // Handler for filters
   const handleCategoryChange = (e) => {

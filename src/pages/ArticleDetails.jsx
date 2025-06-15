@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import secureAxios from '../api/secureAxios';
 import { AuthContext } from '../contexts/AuthContext';
-import { LoaderCircle, MessageSquare, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { MessageSquare, ThumbsUp, ThumbsDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 // Array of bg color classes for comments
@@ -118,12 +118,7 @@ const ArticleDetails = () => {
         }
     };
 
-    if (loading)
-        return (
-            <div className="flex justify-center items-center h-screen">
-                <LoaderCircle className="animate-spin text-indigo-600" size={48} />
-            </div>
-        );
+    if (loading) return null;
     if (error)
         return <div className="text-center py-10 text-red-500">{error}</div>;
     if (!article)

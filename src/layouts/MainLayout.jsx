@@ -21,6 +21,39 @@ import { AuthContext } from '../contexts/AuthContext';
 import { Toaster } from 'react-hot-toast';
 import toast from 'react-hot-toast';
 
+// --- Dark Mode Toggle Button ---
+function DarkModeToggle() {
+  const [dark, setDark] = useState(() => {
+    // Try to use previously selected theme or system preference
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  useEffect(() => {
+    if (dark) {
+      document.documentElement.classList.add('dark'); // for Tailwind
+      document.body.classList.add('dark-mode');        // for custom CSS
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.body.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [dark]);
+
+  return (
+    <button
+      aria-label="Toggle Dark Mode"
+      onClick={() => setDark((prev) => !prev)}
+      className="p-2 rounded transition-colors hover:bg-gray-200 dark:hover:bg-gray-800"
+      type="button"
+    >
+      {dark ? <Sun size={20} /> : <Moon size={20} />}
+    </button>
+  );
+}
+
 // --- Loader Component ---
 const PageLoader = () => (
   <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-gray-950 z-[9999]">
@@ -130,39 +163,10 @@ const ProfileDropdown = ({ user, onLogout, closeMenu }) => {
   );
 };
 
-// --- Dark Mode Toggle Button (Option 1, simple CSS class) ---
-const DarkModeToggle = () => {
-  const [dark, setDark] = useState(() =>
-    localStorage.getItem("darkMode") === "true"
-  );
-
-  useEffect(() => {
-    if (dark) {
-      document.body.classList.add("dark-mode");
-      localStorage.setItem("darkMode", "true");
-    } else {
-      document.body.classList.remove("dark-mode");
-      localStorage.setItem("darkMode", "false");
-    }
-  }, [dark]);
-
-  return (
-    <button
-      aria-label="Toggle Dark Mode"
-      onClick={() => setDark((prev) => !prev)}
-      className="mr-2 p-2 rounded transition-colors bg-gray-200 hover:bg-gray-300"
-      type="button"
-    >
-      {dark ? <Sun size={20} /> : <Moon size={20} />}
-    </button>
-  );
-};
-
 // --- Navbar Component ---
-const Navbar = ({ theme, setTheme }) => {
+const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
-
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const handleLogout = () => {
@@ -211,15 +215,9 @@ const Navbar = ({ theme, setTheme }) => {
           {/* Desktop nav */}
           <div className="hidden md:flex md:items-center md:justify-center md:flex-1">
             <div className="flex items-baseline space-x-8">
-              <NavLink to="/" className={navLinkClass}>
-                Home
-              </NavLink>
-              <NavLink to="/articles" className={navLinkClass}>
-                All Articles
-              </NavLink>
-              <NavLink to="/post-article" className={navLinkClass}>
-                Post Article
-              </NavLink>
+              <NavLink to="/" className={navLinkClass}>Home</NavLink>
+              <NavLink to="/articles" className={navLinkClass}>All Articles</NavLink>
+              <NavLink to="/post-article" className={navLinkClass}>Post Article</NavLink>
               {user && (
                 <NavLink to="/my-articles" className={navLinkClass}>
                   My Articles
@@ -228,7 +226,7 @@ const Navbar = ({ theme, setTheme }) => {
             </div>
           </div>
           {/* Desktop right actions */}
-          <div className="hidden md:flex items-center justify-end" style={{ minWidth: '150px' }}>
+          <div className="hidden md:flex items-center justify-end gap-2" style={{ minWidth: '150px' }}>
             <DarkModeToggle />
             {user ? (
               <ProfileDropdown user={user} onLogout={handleLogout} />
@@ -262,15 +260,9 @@ const Navbar = ({ theme, setTheme }) => {
             className="md:hidden absolute top-24 left-0 w-full bg-white dark:bg-gray-950 z-40 shadow-lg border-b border-gray-200 dark:border-gray-800"
           >
             <div className="flex flex-col px-4 py-4 space-y-1">
-              <NavLink to="/" className={navLinkClass} onClick={handleCloseMenu}>
-                Home
-              </NavLink>
-              <NavLink to="/articles" className={navLinkClass} onClick={handleCloseMenu}>
-                All Articles
-              </NavLink>
-              <NavLink to="/post-article" className={navLinkClass} onClick={handleCloseMenu}>
-                Post Article
-              </NavLink>
+              <NavLink to="/" className={navLinkClass} onClick={handleCloseMenu}>Home</NavLink>
+              <NavLink to="/articles" className={navLinkClass} onClick={handleCloseMenu}>All Articles</NavLink>
+              <NavLink to="/post-article" className={navLinkClass} onClick={handleCloseMenu}>Post Article</NavLink>
               {user && (
                 <NavLink to="/my-articles" className={navLinkClass} onClick={handleCloseMenu}>
                   My Articles
@@ -324,7 +316,6 @@ const Footer = () => (
               />
             </Link>
           </div>
-          
         </div>
         {/* Quick Links */}
         <div className="md:col-span-2 flex flex-col items-center md:items-start">
