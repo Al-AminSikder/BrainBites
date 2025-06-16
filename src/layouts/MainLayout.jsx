@@ -24,7 +24,6 @@ import toast from 'react-hot-toast';
 // --- Dark Mode Toggle Button ---
 function DarkModeToggle() {
   const [dark, setDark] = useState(() => {
-    // Try to use previously selected theme or system preference
     const saved = localStorage.getItem('theme');
     if (saved) return saved === 'dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -32,8 +31,8 @@ function DarkModeToggle() {
 
   useEffect(() => {
     if (dark) {
-      document.documentElement.classList.add('dark'); // for Tailwind
-      document.body.classList.add('dark-mode');        // for custom CSS
+      document.documentElement.classList.add('dark');
+      document.body.classList.add('dark-mode');  
       localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
@@ -299,7 +298,7 @@ const Navbar = () => {
   );
 };
 
-// --- Unique/Nice Footer Component ---
+// --- Footer Component ---
 const Footer = () => (
   <footer className="bg-gradient-to-r from-indigo-900 via-fuchsia-900 to-indigo-900 text-white pt-10 pb-4">
     <div className="container mx-auto px-4">
