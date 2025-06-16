@@ -34,7 +34,7 @@ const Register = () => {
     setLoading(true);
     setError('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/auth/register', formData);
+      const { data } = await axios.post('https://brainbites-server.vercel.app/api/auth/register', formData);
       handleLoginSuccess(data);
       toast.success('Registration successful!');
       navigate('/');

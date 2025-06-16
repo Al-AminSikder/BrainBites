@@ -34,7 +34,7 @@ const AuthProvider = ({ children }) => {
         setLoading(true);
         const result = await signInWithPopup(auth, googleProvider);
         const googleUser = result.user;
-        const { data } = await axios.post('http://localhost:5000/api/auth/google', {
+        const { data } = await axios.post('https://brainbites-server.vercel.app/api/auth/google', {
             name: googleUser.displayName,
             email: googleUser.email,
             photo: googleUser.photoURL,

@@ -31,7 +31,7 @@ const Login = () => {
     setLoading(true);
     setError('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/auth/login', formData);
+      const { data } = await axios.post('https://brainbites-server.vercel.app/api/auth/login', formData);
       handleLoginSuccess(data);
       toast.success('Login successful!');
       navigate('/');

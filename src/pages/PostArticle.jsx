@@ -33,7 +33,7 @@ const PostArticle = () => {
         tags: formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag)
       };
 
-      await axios.post('http://localhost:5000/api/articles', articleData, {
+      await axios.post('https://brainbites-server.vercel.app/api/articles', articleData, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

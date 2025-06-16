@@ -33,9 +33,9 @@ const ArticleDetails = () => {
         setLoading(true);
         setError('');
         try {
-            const articleRes = await axios.get(`http://localhost:5000/api/articles/${id}`);
+            const articleRes = await axios.get(`https://brainbites-server.vercel.app/api/articles/${id}`);
             setArticle(articleRes.data);
-            const commentsRes = await axios.get(`http://localhost:5000/api/comments/${id}`);
+            const commentsRes = await axios.get(`https://brainbites-server.vercel.app/api/comments/${id}`);
             setComments(commentsRes.data);
         } catch (err) {
             console.error('Error fetching article or comments:', err);

@@ -27,7 +27,7 @@ const AllArticles = () => {
 
   // Fetch categories for filter dropdown, only once
   useEffect(() => {
-    axios.get("http://localhost:5000/api/articles/categories")
+    axios.get("http://brainbites-server.vercel.app/api/articles/categories")
       .then(res => setCategories(res.data))
       .catch(() => setCategories([]));
   }, []);
@@ -35,7 +35,7 @@ const AllArticles = () => {
   // Fetch articles, re-run when location.search changes
   useEffect(() => {
     setLoading(true);
-    let url = "http://localhost:5000/api/articles";
+    let url = "https://brainbites-server.vercel.app/api/articles";
     if (selectedCategory) url += "?category=" + encodeURIComponent(selectedCategory);
     axios.get(url)
       .then(res => setArticles(res.data))

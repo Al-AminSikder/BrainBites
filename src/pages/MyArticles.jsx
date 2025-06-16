@@ -34,7 +34,7 @@ const MyArticles = () => {
     const fetchMyArticles = async () => {
       const token = localStorage.getItem('token');
       try {
-        const { data } = await axios.get('http://localhost:5000/api/articles/my-articles', {
+        const { data } = await axios.get('https://brainbites-server.vercel.app/api/articles/my-articles', {
           headers: { Authorization: `Bearer ${token}` }
         });
         setArticles(data);
@@ -53,7 +53,7 @@ const MyArticles = () => {
       const token = localStorage.getItem('token');
       const toastId = toast.loading("Deleting article...");
       try {
-        await axios.delete(`http://localhost:5000/api/articles/${id}`, {
+        await axios.delete(`https://brainbites-server.vercel.app/api/articles/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setArticles(articles.filter(article => article._id !== id));
@@ -93,7 +93,7 @@ const MyArticles = () => {
         tags: editForm.tags.split(',').map(tag => tag.trim()).filter(Boolean)
       };
       const { data } = await axios.put(
-        `http://localhost:5000/api/articles/${editId}`,
+        `https://brainbites-server.vercel.app/api/articles/${editId}`,
         payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );

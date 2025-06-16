@@ -184,7 +184,7 @@ const Home = () => {
   useEffect(() => {
     const fetchFeaturedArticles = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/articles');
+        const { data } = await axios.get('https://brainbites-server.vercel.app/api/articles');
         setFeaturedArticles(Array.isArray(data) ? data.slice(0, 6) : []);
         setArticleCount(Array.isArray(data) ? data.length : 0);
       } catch (error) {
@@ -194,7 +194,7 @@ const Home = () => {
     };
     const fetchCategories = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/articles/categories');
+        const { data } = await axios.get('https://brainbites-server.vercel.app/api/articles/categories');
         setCategories(Array.isArray(data) ? data : []);
         setCategoryCount(Array.isArray(data) ? data.length : 0);
       } catch (error) {
@@ -204,7 +204,7 @@ const Home = () => {
     };
     const fetchTopContributors = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/articles/top-contributors');
+        const { data } = await axios.get('https://brainbites-server.vercel.app/api/articles/top-contributors');
         setTopContributors(Array.isArray(data) ? data : []);
         setContributorCount(Array.isArray(data) ? data.length : 0);
       } catch (error) {

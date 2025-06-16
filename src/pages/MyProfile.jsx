@@ -40,7 +40,7 @@ const MyProfile = () => {
       // Get JWT from localStorage and attach it to the Authorization header
       const token = localStorage.getItem("token");
       const { data } = await axios.put(
-        "http://localhost:5000/api/auth/profile",
+        "https://brainbites-server.vercel.app/api/auth/profile",
         payload,
         {
           headers: {

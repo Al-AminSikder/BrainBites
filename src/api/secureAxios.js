@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const secureAxios = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://brainbites-server.vercel.app/api",
 });
 
 secureAxios.interceptors.request.use((config) => {
