@@ -1,7 +1,6 @@
-// src/pages/NotFound.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Ghost } from 'lucide-react'; // Or any other suitable icon/image
+import { Ghost } from 'lucide-react';
 
 const NotFound = () => {
     return (

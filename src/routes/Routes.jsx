@@ -9,7 +9,7 @@ import MyArticles from "../pages/MyArticles.jsx";
 import ArticleDetails from "../pages/ArticleDetails.jsx";
 import NotFound from "../pages/NotFound.jsx";
 import PrivateRoute from "./PrivateRoute.jsx";
-import MyProfile from "../pages/MyProfile.jsx"; // <-- import MyProfile
+import MyProfile from "../pages/MyProfile.jsx";
 
 const router = createBrowserRouter([
   {
@@ -31,7 +31,7 @@ const router = createBrowserRouter([
         element: <PrivateRoute><MyArticles /></PrivateRoute>,
       },
       {
-        path: "/my-profile", // <-- add this line for the profile page
+        path: "/my-profile",
         element: <PrivateRoute><MyProfile /></PrivateRoute>,
       },
     ],

@@ -2,8 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import router from './routes/Routes.jsx';
-import AuthProvider from './contexts/AuthContext.jsx'; // Import AuthProvider
-import './index.css'; // Your Tailwind CSS styles
+import AuthProvider from './contexts/AuthContext.jsx';
+import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

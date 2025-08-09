@@ -9,7 +9,6 @@ const PostArticle = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Protect this route manually
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) {

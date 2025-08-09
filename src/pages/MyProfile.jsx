@@ -56,7 +56,7 @@ const MyProfile = () => {
         password: "",
         confirmPassword: "",
       }));
-      setSubmitted(true); // hide button after submit
+      setSubmitted(true);
     } catch (error) {
       toast.error(
         error?.response?.data?.message ||
